@@ -1,0 +1,28 @@
+meta {
+  name: pay
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/api/v1/qr/pay
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "destinationAccountId": 1,
+    "amount": 100,
+    "payerUserId": 5
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
